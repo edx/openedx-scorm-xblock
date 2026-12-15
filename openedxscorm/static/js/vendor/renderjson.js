@@ -61,7 +61,12 @@
 //     .object.syntax ("{", "}")
 //     .array.syntax  ("[", "]")
 
-var module, window, define, renderjson=(function() {
+// The XBlock inlines this file into the page as a plain script, and Studio pages load RequireJS.
+// The original UMD footer called define() anonymously, which RequireJS cannot bind to any module: the next
+// require() on the page then throws "Mismatched anonymous define() module", which stopped other components'
+// scripts (e.g. Drag and Drop) mid-load and left the Studio unit page loading forever. scormxblock.js uses
+// the `renderjson` global, so only that is kept.
+var renderjson=(function() {
     var themetext = function(/* [class, text]+ */) {
         var spans = [];
         while (arguments.length)
@@ -212,5 +217,3 @@ var module, window, define, renderjson=(function() {
     return renderjson;
 })();
 
-if (define) define({renderjson:renderjson})
-else (module||{}).exports = (window||{}).renderjson = renderjson;
