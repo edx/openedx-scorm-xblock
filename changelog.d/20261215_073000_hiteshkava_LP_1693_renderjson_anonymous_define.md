@@ -1,0 +1,1 @@
+- [Bugfix] Fix Studio unit pages that never finish loading when a SCORM block comes before another component that uses RequireJS, such as Drag and Drop. The vendored renderjson no longer calls an anonymous `define()`, and `make upgrade-vendor` keeps it that way. Also remove a stray closing `</div>` that a SCORM block without a package added to the page. (by @hiteshkava)
